@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevPlay Studio</title>
+<style>
+body{margin:0;background:#020617;color:#fff;font-family:Tahoma;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:-1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:15px 25px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+.logo{height:70px}
+.hero{text-align:center;padding:40px 20px}
+#typing{font-size:60px;font-weight:bold;background:linear-gradient(90deg,#fff,#22d3ee,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cursor{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding:30px}
+.card{
+position:relative;
+background:rgba(8,15,30,.88);
+border-radius:25px;
+padding:25px;
+text-align:center;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+transition:.4s;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+padding:2px;
+border-radius:25px;
+
+background:linear-gradient(
+90deg,
+#00d4ff,
+#8b5cf6,
+#00d4ff
+);
+
+background-size:300% 100%;
+
+animation:borderFlow 5s linear infinite;
+
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+}
+
+@keyframes borderFlow{
+
+0%{
+background-position:0% 50%;
+}
+
+100%{
+background-position:300% 50%;
+}
+
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:
+0 0 15px rgba(0,212,255,.3),
+0 0 25px rgba(139,92,246,.2);
+}
+.btn{
+display:inline-block;
+padding:12px 25px;
+border-radius:15px;
+background:linear-gradient(
+45deg,
+#00d4ff,
+#8b5cf6
+);
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:
+0 0 20px #00d4ff,
+0 0 35px #8b5cf6;
+}
+.about{margin:60px auto;width:90%;max-width:900px;padding:30px;text-align:center;background:rgba(255,255,255,.05);border-radius:25px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:30px}
+#musicHint{
+color:#22d3ee;
+font-size:18px;
+margin-top:10px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+opacity:.4;
+}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<audio id="music" loop>
+<source src="storm-clouds.mp3" type="audio/mpeg">
+</audio>
+
+<button id="playMusic">
+🎵 تشغيل الموسيقى
+</button>
+
+<nav>
+<img src="logo.png" class="logo">
+<div>DevPlay Studio</div>
+<p id="musicHint">
+🎵 اضغط في أي مكان لتشغيل الموسيقى
+</p>
+</nav>
+
+<section class="hero">
+<img src="logo.png" class="logo" style="height:180px">
+<h1><span id="typing"></span><span class="cursor">|</span></h1>
+<p>نطور مواقع وأفكار رقمية مبتكرة</p>
+</section>
+
+<div class="cards">
+<div class="card"><h2>🎮 شحن الألعاب</h2><a class="btn" href="http://devplaystudio.com">زيارة الموقع</a></div>
+<div class="card"><h2>💻 طلب إنشاء موقع</h2><a class="btn" href="https://ym1647445-commits.github.io/web/">زيارة الموقع</a></div>
+<div class="card"><h2>📚 قاموس البرمجة</h2><a class="btn" href="https://ym1647445-commits.github.io/-2/">زيارة الموقع</a></div>
+<div class="card"><h2>🛍️ عرض المنتجات</h2><a class="btn" href="https://ym1647445-commits.github.io/LUXAyaso/index.html">زيارة الموقع</a></div>
+<div class="card"><h2>🤞💕 موقعنا التعريفي</h2><a class="btn" href="https://ym1647445-commits.github.io/about/">زيارة الموقع</a></div>
+<div class="card"><h2>🌐 منصة الخدمات الرقمية</h2><p>قريباً</p></div>
+<div class="card"><h2>💖 مواقع رومانسية وهدايا</h2><p>قريباً</p></div>
+<div class="card"><h2>💍 دعوات زفاف</h2><p>قريباً</p></div>
+</div>
+
+<section class="about">
+<h2>💙 من نحن</h2>
+<p>DevPlay Studio منصة متخصصة في تطوير المواقع والخدمات الرقمية.</p>
+<p>📞 01035966569</p>
+<p>تابع قناة DevPlay Studio لمعرفة أحدث المشاريع.</p>
+</section>
+
+<a class="whatsapp" href="https://wa.me/201035966569" target="_blank">💬</a>
+
+<script>
+const text="DevPlay Studio";let i=0;
+(function t(){if(i<text.length){typing.innerHTML+=text[i++];setTimeout(t,120)}})();
+const c=document.getElementById('stars'),x=c.getContext('2d');
+function r(){c.width=innerWidth;c.height=innerHeight}r();onresize=r;
+let s=[...Array(150)].map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+1}));
+function a(){x.clearRect(0,0,c.width,c.height);x.fillStyle="white";
+s.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill();o.y+=0.3;if(o.y>innerHeight)o.y=0;});
+requestAnimationFrame(a)}a();
+</script>
+<script>
+function startMusic(){
+
+if(!started){
+
+music.play();
+
+started = true;
+
+document.getElementById("musicHint").style.display="none";
+
+}
+
+}
+const music = document.getElementById("music");
+let started = false;
+
+function startMusic(){
+
+if(!started){
+
+music.play();
+
+started = true;
+
+}
+
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+</script>
+<script>
+
+document.querySelectorAll(".card")
+.forEach(card=>{
+
+card.addEventListener("mousemove",(e)=>{
+
+const rect =
+card.getBoundingClientRect();
+
+const x =
+e.clientX - rect.left;
+
+const y =
+e.clientY - rect.top;
+
+card.style.transform =
+`perspective(1000px)
+rotateX(${(y-150)/20}deg)
+rotateY(${-(x-150)/20}deg)
+scale(1.03)`;
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform =
+"perspective(1000px) rotateX(0) rotateY(0)";
+
+});
+
+});
+
+</script>
+</body>
+</html>
